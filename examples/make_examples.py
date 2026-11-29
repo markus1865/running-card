@@ -3,7 +3,7 @@
 
 Steps:
   1. Write demo.gpx: a made-up 12 km run with a plausible elevation profile.
-  2. Run running-card.py for the vertical and the horizontal layout.
+  2. Run running_card.py for the vertical and the horizontal layout.
   3. Write a preview of each card on a dark background.
   4. Read the real race file and put its card on a race photo.
 
@@ -104,7 +104,7 @@ def write_gpx(path: Path, target_km: float, seconds: int,
 
 
 def render_card(gpx: Path, out: Path, extra) -> None:
-    cmd = [sys.executable, str(ROOT / "running-card.py"), str(gpx), "--output", str(out), *extra]
+    cmd = [sys.executable, str(ROOT / "running_card.py"), str(gpx), "--output", str(out), *extra]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
     print(f"wrote {out.relative_to(ROOT)}")
 

@@ -29,16 +29,16 @@ jobs:
           pip install Pillow fitparse pytest
 
       - name: Check the syntax
-        run: python -m py_compile running-card.py examples/make_examples.py
+        run: python -m py_compile running_card.py examples/make_examples.py
 
       - name: Run the tests
         run: python -m pytest -q
 
       - name: Make a card from a GPX file
-        run: python running-card.py examples/demo.gpx --outline-width 2 --output /tmp/vertical.png
+        run: python running_card.py examples/demo.gpx --outline-width 2 --output /tmp/vertical.png
 
       - name: Make a card from a FIT file
-        run: python running-card.py examples/dagersheim-waldlauf.fit --layout h --metric speed --output /tmp/horizontal.png
+        run: python running_card.py examples/dagersheim-waldlauf.fit --layout h --metric speed --output /tmp/horizontal.png
 
       - name: Check the PNG files
         run: |

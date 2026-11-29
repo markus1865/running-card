@@ -34,10 +34,10 @@ pip install Pillow fitparse pytest
 Run these commands from the repository root:
 
 ```
-python -m py_compile running-card.py examples/make_examples.py
+python -m py_compile running_card.py examples/make_examples.py
 python -m pytest
-python running-card.py examples/demo.gpx --output /tmp/demo.png
-python running-card.py examples/dagersheim-waldlauf.fit --output /tmp/race.png
+python running_card.py examples/demo.gpx --output /tmp/demo.png
+python running_card.py examples/dagersheim-waldlauf.fit --output /tmp/race.png
 ```
 
 Open the two PNG files and look at them.

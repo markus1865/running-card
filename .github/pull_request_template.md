@@ -10,10 +10,10 @@
 
 I ran these commands and I looked at the PNG files:
 
-1. `python -m py_compile running-card.py examples/make_examples.py`
+1. `python -m py_compile running_card.py examples/make_examples.py`
 2. `python -m pytest`
-3. `python running-card.py examples/demo.gpx --output /tmp/demo.png`
-4. `python running-card.py examples/dagersheim-waldlauf.fit --output /tmp/race.png`
+3. `python running_card.py examples/demo.gpx --output /tmp/demo.png`
+4. `python running_card.py examples/dagersheim-waldlauf.fit --output /tmp/race.png`
 
 ## Checks
 
