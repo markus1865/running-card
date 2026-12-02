@@ -35,15 +35,23 @@ Run these commands from the repository root:
 
 ```
 python -m py_compile running_card.py examples/make_examples.py
-python -m pytest
+python -m pytest -q
 python running_card.py examples/demo.gpx --output /tmp/demo.png
 python running_card.py examples/dagersheim-waldlauf.fit --output /tmp/race.png
 ```
 
 Open the two PNG files and look at them.
 
-GitHub runs the tests and the smoke check on every pull request. A pull
-request needs a passing `smoke` check before a merge.
+GitHub runs the tests and the smoke checks on every pull request. A pull
+request needs a passing `test` check before a merge. The `test` check runs only
+when the `smoke` job succeeds.
+
+## Review
+
+1. A pull request needs one approval.
+2. The `test` check must pass.
+3. Resolve each review thread.
+4. The repository owner can bypass these rules and push directly to `main`.
 
 ## Rules for a change
 
@@ -61,3 +69,7 @@ request needs a passing `smoke` check before a merge.
 ## Licence
 
 The MIT licence covers your contribution. See `LICENSE`.
+
+## Security
+
+Do not open a public issue for a security problem. Read `SECURITY.md`.

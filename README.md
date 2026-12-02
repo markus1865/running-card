@@ -1,5 +1,7 @@
 # running-card
 
+[![Smoke test](https://github.com/markus1865/running-card/actions/workflows/smoke.yml/badge.svg)](https://github.com/markus1865/running-card/actions/workflows/smoke.yml)
+
 Generate a transparent-background PNG or SVG card with running or cycling
 stats. The tool reads a GPX, FIT, or TCX file and draws the route and a profile
 graph.
@@ -357,10 +359,16 @@ python running_card.py my_run.fit --format svg
 python running_card.py my_run.fit --background photo.jpg --output card.svg
 ```
 
+## Tests
+
+1. Install the test dependencies: `pip install Pillow fitparse pytest`.
+2. Run `python -m pytest -q` from the repository root.
+3. GitHub runs the same tests in the `smoke` job on every push and pull request.
+4. The `test` job runs after `smoke` and reports the `test` check. A pull request needs a passing `test` check.
+
 ## Contributing
 
-See `CONTRIBUTING.md`. Open an issue for a large change. A pull request needs a
-passing `smoke` check before a merge.
+See `CONTRIBUTING.md`. Open an issue for a large change. A pull request needs one approval and a passing `test` check before a merge. The repository owner can push directly to `main`. Report a security problem in private. See `SECURITY.md`.
 
 ## Licence
 

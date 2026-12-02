@@ -4,14 +4,20 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   smoke:
     name: smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Get the code
         uses: actions/checkout@v5
@@ -51,3 +57,12 @@ jobs:
               assert len(data) > 1000, name
               print(f"{name}: {len(data)} bytes")
           PY
+
+  test:
+    name: test
+    needs: smoke
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the smoke job
+        run: test "${{ needs.smoke.result }}" = "success"
